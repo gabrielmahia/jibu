@@ -180,14 +180,13 @@ def _call_gemini(system: str, user: str, api_key: str) -> str:
         "contents": [{"parts": [{"text": full_prompt}]}],
         "generationConfig": {"maxOutputTokens": 800, "temperature": 0.3},
     }
-    # Try gemini-2.0-flash first, fall back to 1.5-flash
-    models = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"]
+    models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]  # the 1.5 and 2.0 models were shut down by Google
     last_err = ""
     for model in models:
-        url = f"{_BASE}/v1beta/models/{model}:generateContent?key={api_key}"
+        url = f"{_BASE}/v1beta/models/{model}:generateContent"
         body = json.dumps(payload).encode()
         req = urllib.request.Request(url, data=body,
-                                      headers={"Content-Type": "application/json"})
+                                      headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 data = json.loads(r.read())
