@@ -13,6 +13,7 @@ speak with a lawyer or contact Kituo cha Sheria (+254 20 387 4785).
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re as _re
@@ -378,13 +379,18 @@ if "messages" not in st.session_state:
 if "input_counter" not in st.session_state:
     st.session_state.input_counter = 0
 
+def _shown(text: str) -> str:
+    """Text for the chat bubbles, which are raw HTML: a question or an AI reply must not add links, buttons or tracking images to the page."""
+    return html.escape(str(text)).replace("![", "!&#91;")
+
+
 for msg in st.session_state.messages:
     if msg["role"] == "user":
-        st.markdown(f'<div class="msg-user">👤 {msg["content"]}</div>',
+        st.markdown(f'<div class="msg-user">👤 {_shown(msg["content"])}</div>',
                     unsafe_allow_html=True)
     else:
         lang_cls = "sw" if msg.get("lang") == "sw" else ""
-        st.markdown(f'<div class="msg-jibu {lang_cls}">⚖️ {msg["content"]}</div>',
+        st.markdown(f'<div class="msg-jibu {lang_cls}">⚖️ {_shown(msg["content"])}</div>',
                     unsafe_allow_html=True)
 
 # Process pending (from topic buttons)
