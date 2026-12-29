@@ -7,7 +7,7 @@ the context needed to work reliably in this repository.
 
 Civic rights AI. Data: Kenya Constitution 2010, Employment Act, Land Act. Gemini backend.
 
-**Live app:** https://jibu.streamlit.app  
+**Live app:** https://jibuyangu.streamlit.app  
 **Portfolio:** https://gabrielmahia.github.io
 
 ## Structure
